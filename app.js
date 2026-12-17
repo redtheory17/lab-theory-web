@@ -209,13 +209,14 @@ function openSettings() {
   };
   draw();
   const d = dialog("Impostazioni", [
+    accountBox(),
     h("h3", null, "Nomi e colori"), people,
     h("h3", null, "Calendari dei colleghi"),
     h("p", { class: "dim small" }, "Le coperture copiate qui risultano «Presa da …». La sigla è quella prima di « - »."),
     b.personal.map((c) => check(c, mates.has(c.id), () => { flip(mates, c.id); draw(); })),
     h("h3", null, "Controlla conflitti con"),
     h("p", { class: "dim small" }, "Scegli i calendari in cui segni i tuoi impegni."), conflicts,
-    h("h3", null, "Il tuo account"),
+    h("h3", null, "Altro"),
     btn("text left", "Cambia il mio calendario", () => { d.close(); state.view = "setup"; render(); }),
     !demo && btn("text left", "Esci da Google", () => { d.close(); signOut(); state.view = "login"; render(); }),
   ], (close) => [btn("text", "Annulla", close()), btn("solid", "Salva", close(() => local(() => {
@@ -270,6 +271,10 @@ function loginView() {
     h("p", { class: "dim small" }, "L'app legge e modifica gli eventi direttamente su Google Calendar. I dati non passano da nessun altro server. ", h("a", { href: "privacy.html" }, "Privacy")));
 }
 
+/** Con quale account si sta usando l'app, e come cambiarlo. Il calendario scelto va richiesto: dipende dall'account. */
+const accountBox = () => !demo && h("div", { class: "note" }, h("div", { class: "small dim" }, "Account Google in uso"), h("div", null, h("strong", null, userEmail() ?? "sconosciuto")),
+  btn("text left", "Usa un altro account", () => { signOut(); storage.prefs = { ...storage.prefs, targetId: null }; signIn(); }));
+
 function setupView() {
   const prefs = storage.prefs, cals = state.cals.filter((c) => c.isWritable), auto = cals.filter((c) => c.isAuto);
   const locked = state.cals.filter((c) => c.isPersonal && !c.isWritable);
@@ -284,8 +289,7 @@ function setupView() {
   const update = () => { start.disabled = !chosen || !name.trim(); };
   update();
   return h("main", { class: "page" }, brand(),
-    !demo && h("div", { class: "note" }, h("div", { class: "small dim" }, "Account Google in uso"), h("div", null, h("strong", null, userEmail() ?? "sconosciuto")),
-      btn("text left", "Usa un altro account", () => { signOut(); storage.prefs = { ...storage.prefs, targetId: null }; signIn(); })),
+    accountBox(),
     h("label", { class: "field" }, "Il tuo nome", h("input", { type: "text", autocomplete: "name", placeholder: "Nome e cognome (per la tabella ore)", value: name, oninput: (e) => { name = e.target.value; update(); } })),
     h("h3", null, "In quale calendario copi le coperture che prendi?"),
     cals.length ? cals.map((c) => check(c, c.id === chosen, () => { chosen = c.id; update(); }, "radio")) : h("p", { class: "dim" }, "Nessun calendario in cui puoi scrivere."),
@@ -318,7 +322,7 @@ const FILTERS = {
 function boardView(b) {
   if (!b.sources.length || !b.target) return h("div", { class: "page" }, h("strong", null, "Calendari non trovati"),
     !b.sources.length && h("p", null, `Nessun calendario «${core.SOURCE_PREFIX} …» nel tuo account Google. Fatteli condividere e apri il link nell'email di invito.`),
-    !b.target && [h("p", null, "Non trovo il tuo calendario di copertura."), btn("outline", "Scegli il mio calendario", () => { state.view = "setup"; render(); })]);
+    !b.target && [h("p", null, "Non trovo il tuo calendario di copertura."), btn("outline", "Scegli il mio calendario", () => { state.view = "setup"; render(); })], accountBox());
   const [rowTest, goneTest] = FILTERS[state.filter];
   const cards = [...b.rows.filter(rowTest).map((r) => [r.slot.begin, () => rowCard(r)]), ...b.cancelled.filter(goneTest).map((c) => [c.begin, () => goneCard(c)])]
     .sort((x, y) => x[0] - y[0]);
@@ -399,7 +403,7 @@ function render() {
   const y = scrollY, chips = document.querySelector(".chips")?.scrollLeft ?? 0;
   const views = {
     loading: () => h("main", { class: "page center" }, h("span", { class: "spin", role: "status", "aria-label": "Caricamento" })),
-    failed: () => h("main", { class: "page" }, brand(), h("p", { class: "warn", role: "alert" }, state.error), btn("solid", "Riprova", load)),
+    failed: () => h("main", { class: "page" }, brand(), h("p", { class: "warn", role: "alert" }, state.error), btn("solid", "Riprova", load), accountBox()),
     login: () => [state.error && h("p", { class: "banner", role: "alert" }, state.error), loginView()],
     setup: setupView,
     main: mainView,
