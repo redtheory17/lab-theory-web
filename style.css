@@ -10,6 +10,7 @@ body {
 h1 { font-size: 1.4rem; font-weight: 500; margin: 0; }
 h2, h3, p { margin: 0; }
 h3 { font-size: .95rem; font-weight: 600; margin-top: 12px; }
+a { color: inherit; }
 p, span, strong { overflow-wrap: anywhere; }
 strong, .strong { font-weight: 600; }
 small { display: block; font-size: .8rem; color: var(--dim); }

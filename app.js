@@ -267,7 +267,7 @@ function loginView() {
       h("p", { class: "dim small" }, "Conferme e conteggi dello storico restano nell'icona: se la elimini, li perdi.")) : null,
     CLIENT_ID ? btn(ios && !standalone() ? "outline" : "solid", "Accedi con Google", () => signIn())
       : h("p", { class: "warn" }, "Manca l'id del client Google in config.js."),
-    h("p", { class: "dim small" }, "L'app legge e modifica gli eventi direttamente su Google Calendar. I dati non passano da nessun altro server."));
+    h("p", { class: "dim small" }, "L'app legge e modifica gli eventi direttamente su Google Calendar. I dati non passano da nessun altro server. ", h("a", { href: "privacy.html" }, "Privacy")));
 }
 
 function setupView() {
