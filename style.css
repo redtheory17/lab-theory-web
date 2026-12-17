@@ -1,0 +1,99 @@
+:root { color-scheme: dark; --dim: #b0b0b0; --red: #ff3232; --line: rgb(255 255 255 / .2); }
+* { box-sizing: border-box; }
+html { background: #000; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100dvh; color: #fff; font: 1rem/1.4 -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif;
+  background: #000 linear-gradient(#3d0a0a, #000 28vh) no-repeat;
+  padding: 0 env(safe-area-inset-right) calc(32px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+}
+#app { max-width: 640px; margin: 0 auto; }
+h1 { font-size: 1.4rem; font-weight: 500; margin: 0; }
+h2, h3, p { margin: 0; }
+h3 { font-size: .95rem; font-weight: 600; margin-top: 12px; }
+p, span, strong { overflow-wrap: anywhere; }
+strong, .strong { font-weight: 600; }
+small { display: block; font-size: .8rem; color: var(--dim); }
+.small { font-size: .85rem; }
+.dim { color: var(--dim); }
+.warn { color: #ff8a80; }
+.grow { flex: 1; }
+.pre { white-space: pre-line; }
+
+/* Pulsanti */
+button { font: inherit; font-size: .95rem; font-weight: 500; color: inherit; background: none; border: 0; min-height: 44px; padding: 0 16px; border-radius: 22px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:active { opacity: .6; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.solid { background: #fff; color: #000; font-weight: 600; padding: 0 22px; }
+.outline { border: 1px solid rgb(255 255 255 / .35); }
+.left { padding-left: 0; text-align: left; align-self: start; }
+.icon { padding: 0; width: 44px; display: grid; place-items: center; flex: none; }
+.icon svg { width: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Testata */
+header { position: sticky; top: 0; z-index: 1; padding-top: env(safe-area-inset-top); background: #300808; border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; min-height: 56px; padding: 0 6px 0 16px; }
+.tabs { display: flex; }
+.tabs button { flex: 1; border-radius: 0; color: var(--dim); border-bottom: 2px solid transparent; }
+.tabs [aria-selected=true] { color: #fff; border-color: var(--red); }
+
+.page { display: flex; flex-direction: column; align-items: stretch; gap: 14px; padding: 24px 20px; padding-top: calc(24px + env(safe-area-inset-top)); }
+header + main .page { padding-top: 24px; }
+.page > .solid, .page > .outline { align-self: start; }
+.center { min-height: 70dvh; align-items: center; justify-content: center; }
+.note { border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.note ol { margin: 8px 0; padding-left: 22px; }
+.note li { margin: 4px 0; }
+.banner { margin: 12px 12px 0; padding: 12px 14px; border-radius: 12px; background: #3a1512; color: #ffb4ab; font-size: .9rem; }
+.empty { padding: 32px 16px; text-align: center; }
+.count { padding: 0 16px; }
+.day { font-size: .9rem; font-weight: 500; color: var(--dim); padding: 20px 16px 6px; }
+
+.chips { display: flex; gap: 8px; padding: 12px; overflow-x: auto; scrollbar-width: none; }
+.chip { flex: none; min-height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid rgb(255 255 255 / .25); font-weight: 400; }
+.chip[aria-pressed=true] { background: rgb(255 50 50 / .25); border-color: transparent; }
+
+/* Card: gradiente dal colore della persona al quasi nero, bordo che sfuma */
+.card {
+  margin: 8px 12px; padding: 14px; border-radius: 16px; border: 1px solid transparent; display: flex; flex-direction: column; gap: 6px;
+  background: linear-gradient(135deg, var(--glow), #0a0a0a) padding-box, linear-gradient(135deg, var(--edge), color-mix(in srgb, var(--edge) 25%, #000)) border-box;
+}
+.other { color: #c8c8c8; }
+.skipped { color: #999; }
+.top { display: flex; align-items: baseline; gap: 8px; font-size: .92rem; }
+.top strong { white-space: nowrap; }
+.lab { font-size: .72rem; color: var(--dim); }
+.end { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+
+/* Storico */
+.summary { padding: 16px; display: grid; gap: 10px; }
+.labs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; }
+.labs > div { display: flex; flex-direction: column; }
+.labs button { padding: 0 6px; }
+.labs .outline { margin-top: 10px; }
+.hours { font-size: 1.7rem; font-weight: 400; color: #6fd497; }
+.total { display: flex; justify-content: space-between; font-weight: 600; border-top: 1px solid var(--line); padding-top: 10px; }
+
+/* Finestre e campi */
+dialog { width: min(92vw, 460px); max-height: 86dvh; padding: 0; border: 1px solid #333; border-radius: 22px; background: #1a1a1a; color: #fff; overflow: hidden; }
+dialog[open] { display: flex; flex-direction: column; }
+dialog::backdrop { background: rgb(0 0 0 / .65); }
+dialog h2 { font-size: 1.2rem; font-weight: 600; padding: 20px 20px 10px; }
+.body { padding: 0 20px 8px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; overscroll-behavior: contain; }
+.actions { display: flex; justify-content: flex-end; gap: 4px; padding: 10px 16px 16px; }
+.line { display: flex; align-items: center; justify-content: space-between; }
+.check { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.check input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--red); }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field, .name { display: grid; gap: 6px; font-size: .9rem; min-width: 0; }
+.name { grid-template-columns: 3em 1fr; align-items: center; }
+input[type=text], input[type=date] { width: 100%; min-width: 0; min-height: 44px; font: inherit; font-size: 1rem; color: #fff; background: #0d0d0d; border: 1px solid rgb(255 255 255 / .3); border-radius: 10px; padding: 0 10px; -webkit-appearance: none; appearance: none; }
+.person { display: grid; gap: 4px; }
+.dots { display: flex; justify-content: space-between; }
+.dot { width: 32px; min-height: 40px; padding: 0; display: grid; place-items: center; }
+.dot::before { content: ""; width: 25px; height: 25px; border-radius: 50%; background: linear-gradient(135deg, var(--edge), var(--glow)); }
+.dot[aria-pressed=true]::before { outline: 2px solid #fff; outline-offset: 1px; }
+
+.spin { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgb(255 255 255 / .25); border-top-color: #fff; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 3s; } }

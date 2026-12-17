@@ -1,0 +1,1 @@
+{ "name": "lab-theory-web", "private": true, "type": "module", "scripts": { "test": "TZ=Europe/Rome node --test" } }
