@@ -1,7 +1,7 @@
 import * as core from "./core.js";
 import { ME } from "./core.js";
 import { CLIENT_ID } from "./config.js";
-import { AuthError, finishSignIn, google, knownUser, signIn, signOut, token } from "./google.js";
+import { AuthError, finishSignIn, google, knownUser, signIn, signOut, token, userEmail } from "./google.js";
 
 const params = new URLSearchParams(location.search);
 const demo = params.has("demo") ? await import("./demo.js") : null;
@@ -272,6 +272,7 @@ function loginView() {
 
 function setupView() {
   const prefs = storage.prefs, cals = state.cals.filter((c) => c.isWritable), auto = cals.filter((c) => c.isAuto);
+  const locked = state.cals.filter((c) => c.isPersonal && !c.isWritable);
   let chosen = cals.find((c) => c.id === prefs.targetId)?.id ?? (auto.length === 1 ? auto[0].id : null), name = prefs.myName;
   const start = btn("solid", "Inizia", () => {
     storage.prefs = { ...storage.prefs, targetId: chosen, myName: name.trim() };
@@ -283,10 +284,13 @@ function setupView() {
   const update = () => { start.disabled = !chosen || !name.trim(); };
   update();
   return h("main", { class: "page" }, brand(),
+    !demo && h("div", { class: "note" }, h("div", { class: "small dim" }, "Account Google in uso"), h("strong", null, userEmail() ?? "sconosciuto"),
+      btn("text left", "Usa un altro account", () => { signOut(); storage.prefs = { ...storage.prefs, targetId: null }; signIn(); })),
     h("label", { class: "field" }, "Il tuo nome", h("input", { type: "text", autocomplete: "name", placeholder: "Nome e cognome (per la tabella ore)", value: name, oninput: (e) => { name = e.target.value; update(); } })),
     h("h3", null, "In quale calendario copi le coperture che prendi?"),
     cals.length ? cals.map((c) => check(c, c.id === chosen, () => { chosen = c.id; update(); }, "radio")) : h("p", { class: "dim" }, "Nessun calendario in cui puoi scrivere."),
-    h("p", { class: "dim small" }, "Non lo vedi? Crealo in Google Calendar con un nome come «AB - Lab Video», poi ricarica."), start,
+    locked.length ? h("p", { class: "dim small" }, `Qui non puoi scrivere, quindi non li puoi scegliere: ${locked.map((c) => c.name).join(", ")}.`) : null,
+    h("p", { class: "dim small" }, "Non lo vedi? Controlla che l'account qui sopra sia quello del calendario. Se non esiste ancora, crealo in Google Calendar con un nome come «AB - Lab Video», poi ricarica."), start,
     btn("text left", "Ricarica i calendari", load));
 }
 

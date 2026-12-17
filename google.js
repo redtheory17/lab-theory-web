@@ -21,6 +21,7 @@ export function signIn(quiet = false) {
   const email = localStorage.getItem(K.email);
   if (email) q.set("login_hint", email);
   if (quiet) q.set("prompt", "none");
+  else if (!email) q.set("prompt", "select_account"); // altrimenti Google può riusare in silenzio l'account già aperto
   location.assign("https://accounts.google.com/o/oauth2/v2/auth?" + q);
 }
 
@@ -47,7 +48,8 @@ export function token() {
     return t && t.until > Date.now() ? t.value : null;
   } catch { return null; }
 }
-export const knownUser = () => !!localStorage.getItem(K.email);
+export const userEmail = () => localStorage.getItem(K.email);
+export const knownUser = () => !!userEmail();
 export function signOut() { localStorage.removeItem(K.token); localStorage.removeItem(K.email); }
 
 async function call(method, path, { query = {}, body } = {}) {
