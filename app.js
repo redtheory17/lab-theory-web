@@ -284,7 +284,7 @@ function setupView() {
   const update = () => { start.disabled = !chosen || !name.trim(); };
   update();
   return h("main", { class: "page" }, brand(),
-    !demo && h("div", { class: "note" }, h("div", { class: "small dim" }, "Account Google in uso"), h("strong", null, userEmail() ?? "sconosciuto"),
+    !demo && h("div", { class: "note" }, h("div", { class: "small dim" }, "Account Google in uso"), h("div", null, h("strong", null, userEmail() ?? "sconosciuto")),
       btn("text left", "Usa un altro account", () => { signOut(); storage.prefs = { ...storage.prefs, targetId: null }; signIn(); })),
     h("label", { class: "field" }, "Il tuo nome", h("input", { type: "text", autocomplete: "name", placeholder: "Nome e cognome (per la tabella ore)", value: name, oninput: (e) => { name = e.target.value; update(); } })),
     h("h3", null, "In quale calendario copi le coperture che prendi?"),
